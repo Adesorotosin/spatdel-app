@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NotificationPermissionPrompt from "@/components/NotificationPermissionPrompt";
-import GlobalNotificationBell from "@/components/GlobalNotificationBell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,9 +26,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <Suspense fallback={null}>
-          <GlobalNotificationBell />
-        </Suspense>
         <NotificationPermissionPrompt />
       </body>
     </html>
