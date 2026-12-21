@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Crown, LoaderCircle, Plus, RefreshCw, Search, ShieldCheck, UserRound, Users, X, CheckCircle2, Clock3, Ban } from "lucide-react";
+import { Crown, LoaderCircle, Plus, RefreshCw, Search, ShieldCheck, UserRound, Users, X, CheckCircle2, Clock3, Ban } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import GlobalNotificationBell from "@/components/GlobalNotificationBell";
+import DashboardShell from "@/components/DashboardShell";
 
 type Community = { id: string; name: string; state: string | null; local_government: string | null };
 type TeamMember = { appointment_id: string; member_id: string; full_name: string; email: string | null; avatar_url: string | null; position_key: string; position_title: string; status: "invited" | "active" | "declined" | "revoked"; invitation_note: string | null; invited_at: string; responded_at: string | null };
@@ -110,11 +110,7 @@ export default function ChairmanLeadershipPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f7f5] text-[#17352c]">
-      <header className="border-b border-[#e0e9e3] bg-white"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-        <button onClick={() => router.push("/chairman")} className="inline-flex items-center gap-2 text-sm font-bold text-slate-600"><ArrowLeft size={18}/> Chairman dashboard</button>
-        <div className="flex items-center gap-3"><span className="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-800"><Crown size={19}/> SPATDEL Leadership</span><GlobalNotificationBell /></div>
-      </div></header>
+    <DashboardShell role="chairman">
       <div className="mx-auto max-w-7xl px-5 py-8">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">Community administration</p><h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Leadership team</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Invite active residents into community leadership positions. Each person must accept before their appointment becomes active.</p></div>
@@ -150,6 +146,6 @@ export default function ChairmanLeadershipPage() {
           <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onClick={() => setShowInvite(false)} className="rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold">Cancel</button><button type="submit" disabled={!memberId || busy} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-bold text-white disabled:opacity-50">{busy && <LoaderCircle size={16} className="animate-spin"/>} Send invitation</button></div>
         </form>
       </div>}
-    </main>
+    </DashboardShell>
   );
 }
