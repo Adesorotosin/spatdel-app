@@ -411,6 +411,12 @@ export default function Home() {
     router.push("/messages");
   }
 
+  function goToCommunities() {
+    setProfileMenu(false);
+    setMobileMenu(false);
+    router.push("/communities");
+  }
+
   function goToAdminDashboard() {
     setProfileMenu(false);
     setMobileMenu(false);
@@ -1112,6 +1118,13 @@ export default function Home() {
             </button>
 
             <button
+              onClick={goToCommunities}
+              className="text-xs font-bold transition hover:text-[#087b62]"
+            >
+              Communities
+            </button>
+
+            <button
               onClick={() =>
                 scrollToSection("community")
               }
@@ -1197,6 +1210,14 @@ export default function Home() {
                         size={15}
                       />
                       My Dashboard
+                    </button>
+
+                    <button
+                      onClick={goToCommunities}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-xs font-bold hover:bg-[#f8f7f2]"
+                    >
+                      <MapPin size={15} />
+                      Communities
                     </button>
 
                     <button
@@ -1296,6 +1317,13 @@ export default function Home() {
               </button>
 
               <button
+                onClick={goToCommunities}
+                className="block w-full rounded-lg px-3 py-3 text-left text-sm font-bold hover:bg-white"
+              >
+                Communities
+              </button>
+
+              <button
                 onClick={() =>
                   scrollToSection(
                     "community"
@@ -1365,6 +1393,14 @@ export default function Home() {
                       size={16}
                     />
                     My Dashboard
+                  </button>
+
+                  <button
+                    onClick={goToCommunities}
+                    className="flex w-full items-center gap-3 rounded-lg bg-white px-4 py-3 text-left text-xs font-bold"
+                  >
+                    <MapPin size={16} />
+                    Communities
                   </button>
 
                   <button
