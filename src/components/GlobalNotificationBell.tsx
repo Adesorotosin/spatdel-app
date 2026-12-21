@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
+import { usePathname, useRouter } from "next/navigation";
 import { Bell, Check, ExternalLink, LoaderCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -21,6 +22,7 @@ function safeHref(value: string) {
 
 export default function GlobalNotificationBell() {
   const router = useRouter();
+  const pathname = usePathname();
   const [supabase] = useState(() => createClient());
   const [userId, setUserId] = useState("");
   const [items, setItems] = useState<NotificationItem[]>([]);
@@ -28,6 +30,7 @@ export default function GlobalNotificationBell() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [busyId, setBusyId] = useState("");
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
 
   const refresh = useCallback(async (id: string, showLoading = false) => {
     if (!id) return;
@@ -46,6 +49,31 @@ export default function GlobalNotificationBell() {
     }
     if (showLoading) setLoading(false);
   }, [supabase]);
+
+  useEffect(() => {
+    const header = document.querySelector("main > header") ?? document.querySelector("header");
+    const headerRow = header?.firstElementChild as HTMLElement | null;
+    if (!headerRow) {
+      setHeaderSlot(null);
+      return;
+    }
+
+    const lastChild = headerRow.lastElementChild as HTMLElement | null;
+    const target = lastChild?.tagName === "DIV" && lastChild.className.includes("flex")
+      ? lastChild
+      : headerRow;
+
+    const slot = document.createElement("div");
+    slot.className = "ml-2 flex shrink-0 items-center";
+    slot.dataset.spatdelNotificationSlot = "true";
+    target.appendChild(slot);
+    setHeaderSlot(slot);
+
+    return () => {
+      slot.remove();
+      setHeaderSlot(null);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     let active = true;
@@ -118,16 +146,16 @@ export default function GlobalNotificationBell() {
     router.push(safeHref(item.href));
   }
 
-  if (!userId) return null;
+  if (!userId || !headerSlot) return null;
 
-  return (
-    <div className="fixed right-4 top-3 z-[90]">
+  return createPortal(
+    <div className="relative z-[90]">
       <button
         type="button"
         onClick={() => { setOpen((value) => !value); if (!open) void refresh(userId, true); }}
         aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
         aria-expanded={open}
-        className="relative flex h-11 w-11 items-center justify-center rounded-full border border-[#dce7e0] bg-white text-[#17352c] shadow-lg transition hover:border-[#087b62] hover:text-[#087b62]"
+        className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#dce7e0] bg-white text-[#17352c] shadow-sm transition hover:border-[#087b62] hover:text-[#087b62]"
       >
         <Bell size={19} />
         {unread > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-white bg-[#d94841] px-1 text-[10px] font-black leading-none text-white">{unread > 99 ? "99+" : unread}</span>}
@@ -136,7 +164,7 @@ export default function GlobalNotificationBell() {
       {open && (
         <>
           <button type="button" aria-label="Close notifications" className="fixed inset-0 z-[-1] cursor-default" onClick={() => setOpen(false)} />
-          <section className="absolute right-0 mt-3 w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#dce7e0] bg-white text-[#17352c] shadow-2xl">
+          <section className="absolute right-0 top-full mt-3 w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#dce7e0] bg-white text-[#17352c] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#edf1ee] px-4 py-3">
               <div>
                 <h2 className="text-sm font-black">Notifications</h2>
@@ -161,6 +189,7 @@ export default function GlobalNotificationBell() {
           </section>
         </>
       )}
-    </div>
+    </div>,
+    headerSlot
   );
 }
