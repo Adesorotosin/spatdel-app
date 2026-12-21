@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -13,12 +12,12 @@ import {
   FileText,
   Home,
   LoaderCircle,
-  LogOut,
   MessageSquare,
   ShieldCheck,
   Users,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import DashboardShell from "@/components/DashboardShell";
 
 type ChairmanProfile = {
   id: string;
@@ -158,10 +157,6 @@ export default function ChairmanDashboard() {
     };
   }, [router, supabase]);
 
-  async function signOut() {
-    await supabase.auth.signOut();
-    router.replace("/login");
-  }
 
   if (loading) {
     return (
@@ -184,21 +179,7 @@ export default function ChairmanDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="spatdel-page-container flex items-center justify-between gap-4 py-4">
-          <button onClick={() => router.push("/")} className="flex items-center gap-3 text-left">
-            <Image src="/spatdel.png" alt="SPATDEL logo" width={48} height={48} priority className="h-11 w-11 shrink-0 object-contain" />
-            <span><span className="block text-xl font-bold tracking-tight">SPATDEL</span><span className="block text-xs text-slate-500">Community chairman portal</span></span>
-          </button>
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block"><p className="text-sm font-semibold">{profile?.full_name || "Chairman"}</p><p className="text-xs text-slate-500">Community chairman</p></div>
-            <button onClick={() => router.push("/community")} className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-3 py-2 text-sm font-semibold text-white hover:bg-emerald-800"><MessageSquare className="h-4 w-4" /><span className="hidden sm:inline">Community chat</span></button>
-            <button onClick={signOut} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium hover:bg-slate-50"><LogOut className="h-4 w-4" /><span className="hidden sm:inline">Sign out</span></button>
-          </div>
-        </div>
-      </header>
-
+    <DashboardShell role="chairman" userName={profile?.full_name}>
       <div className="spatdel-page-container py-8">
         <section className="overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-900 to-emerald-700 p-6 text-white sm:p-8">
           <p className="text-sm font-medium text-emerald-100">CHAIRMAN DASHBOARD</p>
@@ -236,6 +217,6 @@ export default function ChairmanDashboard() {
           <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-700" /> Community-scoped access design</span>
         </footer>
       </div>
-    </main>
+    </DashboardShell>
   );
 }
