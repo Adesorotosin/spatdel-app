@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -187,7 +188,7 @@ export default function ChairmanDashboard() {
       <header className="border-b border-slate-200 bg-white">
         <div className="spatdel-page-container flex items-center justify-between gap-4 py-4">
           <button onClick={() => router.push("/")} className="flex items-center gap-3 text-left">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-white"><Building2 className="h-6 w-6" /></span>
+            <Image src="/spatdel.png" alt="SPATDEL logo" width={48} height={48} priority className="h-11 w-11 shrink-0 object-contain" />
             <span><span className="block text-xl font-bold tracking-tight">SPATDEL</span><span className="block text-xs text-slate-500">Community chairman portal</span></span>
           </button>
           <div className="flex items-center gap-3">
