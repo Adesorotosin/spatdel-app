@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Bell, Building2, ChevronLeft, ChevronRight, Crown, LayoutDashboard,
   LogOut, Menu, MessageSquare, Megaphone, Users, X,
@@ -16,7 +17,7 @@ type DashboardRole = "chairman" | "admin" | "agent" | "member";
 type DashboardShellProps = {
   role: DashboardRole;
   userName?: string | null;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 const navigation: Record<DashboardRole, { label: string; href: string; icon: typeof LayoutDashboard }[]> = {
