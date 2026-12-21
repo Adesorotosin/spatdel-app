@@ -136,7 +136,7 @@ export default function GlobalNotificationBell() {
       {open && (
         <>
           <button type="button" aria-label="Close notifications" className="fixed inset-0 z-[-1] cursor-default" onClick={() => setOpen(false)} />
-          <section className="absolute right-0 mt-3 w-[min( calc(100vw - 2rem), 380px)] overflow-hidden rounded-2xl border border-[#dce7e0] bg-white text-[#17352c] shadow-2xl">
+          <section className="absolute right-0 mt-3 w-[min(380px,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-[#dce7e0] bg-white text-[#17352c] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#edf1ee] px-4 py-3">
               <div>
                 <h2 className="text-sm font-black">Notifications</h2>
