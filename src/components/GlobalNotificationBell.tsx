@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Bell, Check, ExternalLink, LoaderCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -22,7 +21,6 @@ function safeHref(value: string) {
 
 export default function GlobalNotificationBell() {
   const router = useRouter();
-  const pathname = usePathname();
   const [supabase] = useState(() => createClient());
   const [userId, setUserId] = useState("");
   const [items, setItems] = useState<NotificationItem[]>([]);
@@ -30,7 +28,6 @@ export default function GlobalNotificationBell() {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [busyId, setBusyId] = useState("");
-  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
 
   const refresh = useCallback(async (id: string, showLoading = false) => {
     if (!id) return;
@@ -49,12 +46,6 @@ export default function GlobalNotificationBell() {
     }
     if (showLoading) setLoading(false);
   }, [supabase]);
-
-  useEffect(() => {
-    const header = document.querySelector("main > header") ?? document.querySelector("header");
-    const headerRow = header?.firstElementChild as HTMLElement | null;
-    setHeaderSlot(headerRow);
-  }, [pathname]);
 
   useEffect(() => {
     let active = true;
@@ -127,10 +118,10 @@ export default function GlobalNotificationBell() {
     router.push(safeHref(item.href));
   }
 
-  if (!userId || !headerSlot) return null;
+  if (!userId) return null;
 
-  return createPortal(
-    <div className="ml-2 relative z-[90] flex shrink-0 items-center">
+  return (
+    <div className="relative z-[90] flex shrink-0 items-center">
       <button
         type="button"
         onClick={() => { setOpen((value) => !value); if (!open) void refresh(userId, true); }}
@@ -170,7 +161,6 @@ export default function GlobalNotificationBell() {
           </section>
         </>
       )}
-    </div>,
-    headerSlot
+    </div>
   );
 }
