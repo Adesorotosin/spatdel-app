@@ -105,12 +105,12 @@ export default function SignupPage() {
     setLoading(false);
 
     if (data.session) {
-      router.push("/");
+      router.push("/communities");
       router.refresh();
       return;
     }
 
-    setMessage("Your SPATDEL account has been created. Please check your email to confirm your account before signing in.");
+    setMessage("Your SPATDEL account has been created. Please confirm your email, then sign in and open Communities to request membership in your neighbourhood.");
 
     setPassword("");
     setConfirmPassword("");
