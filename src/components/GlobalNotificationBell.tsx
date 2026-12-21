@@ -53,26 +53,7 @@ export default function GlobalNotificationBell() {
   useEffect(() => {
     const header = document.querySelector("main > header") ?? document.querySelector("header");
     const headerRow = header?.firstElementChild as HTMLElement | null;
-    if (!headerRow) {
-      setHeaderSlot(null);
-      return;
-    }
-
-    const lastChild = headerRow.lastElementChild as HTMLElement | null;
-    const target = lastChild?.tagName === "DIV" && lastChild.className.includes("flex")
-      ? lastChild
-      : headerRow;
-
-    const slot = document.createElement("div");
-    slot.className = "ml-2 flex shrink-0 items-center";
-    slot.dataset.spatdelNotificationSlot = "true";
-    target.appendChild(slot);
-    setHeaderSlot(slot);
-
-    return () => {
-      slot.remove();
-      setHeaderSlot(null);
-    };
+    setHeaderSlot(headerRow);
   }, [pathname]);
 
   useEffect(() => {
@@ -149,7 +130,7 @@ export default function GlobalNotificationBell() {
   if (!userId || !headerSlot) return null;
 
   return createPortal(
-    <div className="relative z-[90]">
+    <div className="ml-2 relative z-[90] flex shrink-0 items-center">
       <button
         type="button"
         onClick={() => { setOpen((value) => !value); if (!open) void refresh(userId, true); }}
