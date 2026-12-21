@@ -91,8 +91,7 @@ export default function DashboardShell({ role, userName, children }: DashboardSh
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <Image src="/spatdel.png" alt="SPATDEL" width={40} height={40} priority className="h-10 w-10 shrink-0 object-contain" />
             <span className={`min-w-0 ${collapsed ? "lg:hidden" : ""}`}>
-              <span className="block text-lg font-black tracking-tight text-[#17352c]">SPATDEL</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#829087]">Your community, connected</span>
+              <span className="block text-sm font-semibold tracking-tight text-[#365247]">Your community, connected</span>
             </span>
           </Link>
           <button type="button" onClick={() => setMobileOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Close menu"><X size={19}/></button>
