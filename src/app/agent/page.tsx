@@ -17,6 +17,7 @@ import {
   Upload,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import DashboardShell from "@/components/DashboardShell";
 
 type Role = "tenant" | "agent" | "landlord" | "chairman" | "admin";
 type Profile = { id: string; full_name: string | null; role: Role };
@@ -395,7 +396,8 @@ export default function AgentDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f3f7f4] text-[#17382e]">
+    <DashboardShell role="agent" userName={profile?.full_name}>
+      <main className="min-h-screen bg-[#f3f7f4] text-[#17382e]">
       <header className="sticky top-0 z-30 border-b border-[#e3ebe6] bg-white/90 backdrop-blur-xl">
         <div className="spatdel-page-container flex items-center justify-between gap-4 py-3.5">
           <div className="flex items-center gap-3">
@@ -565,5 +567,6 @@ export default function AgentDashboard() {
         </aside>
       </section>
     </main>
+    </DashboardShell>
   );
 }
