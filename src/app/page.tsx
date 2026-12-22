@@ -105,6 +105,9 @@ export default function Home() {
   const [enquirySubmitting, setEnquirySubmitting] = useState(false);
   const [enquiryError, setEnquiryError] = useState("");
   const [enquirySuccess, setEnquirySuccess] = useState(false);
+  const [transactionSubmitting, setTransactionSubmitting] = useState(false);
+  const [transactionError, setTransactionError] = useState("");
+
 
   // CHAT
   const [chatMode, setChatMode] = useState(false);
@@ -507,6 +510,71 @@ export default function Home() {
     router.push(
       `/messages?user=${encodeURIComponent(targetUserId)}&property=${encodeURIComponent(property.id)}`
     );
+  }
+
+  async function createPropertyTransactionRequest(property: Property) {
+    if (!user) {
+      goToLoginFromProperty(property);
+      return;
+    }
+
+    setTransactionError("");
+    setTransactionSubmitting(true);
+
+    try {
+      const amountMatch = property.price.replace(/,/g, "").match(/(?:₦|NGN\\s*)?\\s*(\\d+(?:\\.\\d+)?)\\s*([kmb])?/i);
+      if (!amountMatch) {
+        throw new Error("We couldn't read the listed price. Please contact the property owner before proceeding.");
+      }
+
+      const multiplier = amountMatch[2]?.toLowerCase() === "k" ? 1_000
+        : amountMatch[2]?.toLowerCase() === "m" ? 1_000_000
+        : amountMatch[2]?.toLowerCase() === "b" ? 1_000_000_000 : 1;
+      const amountNaira = Number(amountMatch[1]) * multiplier;
+      if (!Number.isFinite(amountNaira) || amountNaira <= 0 || amountNaira > 9_000_000_000_000) {
+        throw new Error("The listed price needs to be confirmed with the property owner before a request can be created.");
+      }
+
+      const { data: sellerId, error: sellerError } = await supabase.rpc(
+        "spatdel_get_property_contact",
+        { p_property_id: property.id }
+      );
+      if (sellerError || !sellerId) {
+        throw new Error("We couldn't identify the property contact. Please contact the listing team.");
+      }
+      if (sellerId === user.id) {
+        throw new Error("You cannot start a transaction request for your own listing.");
+      }
+
+      const { data, error } = await supabase
+        .from("spatdel_property_transactions")
+        .insert({
+          property_id: property.id,
+          buyer_id: user.id,
+          seller_id: sellerId,
+          purpose: property.listing_purpose === "sale" ? "sale" : "rent",
+          currency: "NGN",
+          gross_amount_kobo: Math.round(amountNaira * 100),
+          service_fee_kobo: 0,
+          status: "created",
+        })
+        .select("id")
+        .single();
+
+      if (error || !data?.id) {
+        console.error("Could not create property transaction request:", error);
+        throw new Error(error?.message?.includes("row-level security")
+          ? "This listing's transaction contact could not be verified. Please contact the property owner."
+          : "We couldn't create the transaction request. Please try again.");
+      }
+
+      setSelectedProperty(null);
+      router.push("/transactions?created=1");
+    } catch (error) {
+      setTransactionError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+    } finally {
+      setTransactionSubmitting(false);
+    }
   }
 
   async function submitPropertyEnquiry() {
@@ -3111,6 +3179,13 @@ export default function Home() {
                   </div>
                 )}
 
+              {/* TRANSACTION REQUEST NOTICE */}
+              {transactionError && (
+                <div role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs leading-5 text-rose-800">
+                  {transactionError}
+                </div>
+              )}
+
               {/* ACTIONS */}
               {!enquiryMode &&
                 !chatMode &&
@@ -3128,6 +3203,14 @@ export default function Home() {
                         size={17}
                       />
                       Contact / Enquire
+                    </button>
+
+                    <button
+                      onClick={() => void createPropertyTransactionRequest(selectedProperty)}
+                      disabled={transactionSubmitting}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#087b62]/25 bg-[#eaf4ee] px-5 py-4 text-sm font-bold text-[#087b62] transition hover:bg-[#dcefe3] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {transactionSubmitting ? "Creating request..." : "Start transaction"}
                     </button>
 
                     <button
@@ -3162,6 +3245,9 @@ export default function Home() {
                 </div>
               )}
 
+              <p className="mt-4 text-center text-[10px] leading-5 text-[#71808a]">
+                Starting a transaction creates a request only. It does not collect payment or place funds in escrow.
+              </p>
               {!user &&
                 !enquiryMode &&
                 !chatMode &&
