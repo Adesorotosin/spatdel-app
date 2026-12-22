@@ -28,6 +28,14 @@ declare global {
 const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
+// Keep exploration within the Lagos metropolitan area while centring the
+// launch community, Ikotun–Ijegun.
+const LAUNCH_COMMUNITY_CENTER: [number, number] = [6.555, 3.263];
+const LAGOS_BOUNDS: [[number, number], [number, number]] = [
+  [6.35, 3.05],
+  [6.75, 3.55],
+];
+
 export default function SpatdelHeroMap() {
   const mapElement = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
@@ -72,10 +80,12 @@ export default function SpatdelHeroMap() {
 
         const L = window.L;
         map = L.map(mapElement.current, {
-          center: [6.5244, 3.3792],
-          zoom: 11,
-          minZoom: 9,
+          center: LAUNCH_COMMUNITY_CENTER,
+          zoom: 13,
+          minZoom: 11,
           maxZoom: 19,
+          maxBounds: LAGOS_BOUNDS,
+          maxBoundsViscosity: 1,
           zoomControl: false,
           scrollWheelZoom: false,
           doubleClickZoom: true,
@@ -115,22 +125,21 @@ export default function SpatdelHeroMap() {
           </svg>
         </span>
         <span>
-          <span className="block text-[9px] font-black uppercase tracking-[0.16em] text-[#71808a]">Explore the city</span>
-          <span className="block text-sm font-black text-[#102f46]">Lagos, Nigeria</span>
+          <span className="block text-[9px] font-black uppercase tracking-[0.16em] text-[#71808a]">SPATDEL launch community</span>
+          <span className="block text-sm font-black text-[#102f46]">Ikotun · Ijegun, Lagos</span>
         </span>
       </div>
 
-      <div ref={mapElement} className="h-[430px] w-full bg-[#e8eee8]" aria-label="Interactive street map of Lagos, Nigeria" />
+      <div ref={mapElement} className="h-[430px] w-full bg-[#e8eee8]" aria-label="Interactive street map focused on Ikotun and Ijegun, Lagos, Nigeria" />
       <div className="absolute right-4 top-4 z-[500] flex flex-col overflow-hidden rounded-lg border border-white/80 bg-white/95 shadow-lg">
         <button type="button" onClick={() => mapRef.current?.zoomIn()} className="flex h-10 w-10 items-center justify-center text-xl font-semibold text-[#102f46] transition hover:bg-[#e4f5ee]" aria-label="Zoom in">+</button>
         <span className="h-px bg-[#102f46]/10" />
         <button type="button" onClick={() => mapRef.current?.zoomOut()} className="flex h-10 w-10 items-center justify-center text-xl font-semibold text-[#102f46] transition hover:bg-[#e4f5ee]" aria-label="Zoom out">−</button>
       </div>
 
-
       {!mapReady && !mapError && (
         <div className="absolute inset-0 z-[400] flex items-center justify-center bg-[#e8eee8]/90 text-sm font-bold text-[#102f46]">
-          Loading Lagos street map…
+          Loading Ikotun–Ijegun street map…
         </div>
       )}
 
@@ -144,8 +153,8 @@ export default function SpatdelHeroMap() {
       )}
 
       <div className="pointer-events-none absolute bottom-4 right-4 z-[500] rounded-lg border border-white/70 bg-[#102f46]/95 px-4 py-3 text-white shadow-xl">
-        <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/60">Explore at street level</p>
-        <p className="mt-1 text-xs font-black">Zoom in · Move around · Discover</p>
+        <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-white/60">SPATDEL launch area</p>
+        <p className="mt-1 text-xs font-black">Ikotun · Ijegun · Lagos</p>
       </div>
     </div>
   );
