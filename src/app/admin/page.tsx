@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   FileWarning,
   Home,
-  LogOut,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -409,12 +408,6 @@ export default function AdminDashboard() {
   useEffect(() => {
     loadAdminData();
   }, [loadAdminData]);
-
-  async function handleSignOut() {
-    await supabase.auth.signOut();
-    router.push("/login");
-    router.refresh();
-  }
 
   async function changeUserRole(
     userId: string,
@@ -897,60 +890,7 @@ export default function AdminDashboard() {
   return (
     <DashboardShell role="admin" userName={profile?.full_name}>
       <main className="min-h-screen bg-[#f4f7f6] text-[#142c28]">
-      {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-[#102f46]/10 bg-white/95 shadow-sm backdrop-blur-xl">
-        <div className="spatdel-page-container flex h-[76px] items-center justify-between">
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => router.push("/")}
-              className="flex items-center"
-            >
-              <img
-                src="/spatdel.png"
-                alt="SPATDEL"
-                className="h-12 w-auto object-contain"
-              />
-            </button>
-
-            <div className="hidden h-8 w-px bg-[#102f46]/10 sm:block" />
-
-            <div className="hidden sm:block">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#087b62]">
-                Administration
-              </p>
-
-              <p className="text-sm font-bold">
-                Control Center
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-bold">
-                {profile.full_name || "Admin"}
-              </p>
-
-              <p className="text-xs text-[#71808a]">
-                Administrator
-              </p>
-            </div>
-
-            <button
-              onClick={handleSignOut}
-              className="flex items-center gap-2 rounded-lg border border-[#102f46]/10 px-3 py-2 text-sm font-bold transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-            >
-              <LogOut size={17} />
-
-              <span className="hidden sm:inline">
-                Sign out
-              </span>
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <nav aria-label="Admin sections" className="sticky top-[76px] z-30 border-b border-[#102f46]/10 bg-white/90 backdrop-blur-lg">
+      <nav aria-label="Admin sections" className="relative z-10 -mx-4 border-b border-[#102f46]/10 bg-white/90 backdrop-blur-lg sm:-mx-6 lg:-mx-8">
         <div className="spatdel-page-container flex gap-2 overflow-x-auto py-3 text-xs font-bold text-[#61736e]">
           <a href="#overview" className="shrink-0 rounded-full bg-[#e7f3ed] px-4 py-2 text-[#087b62]">Overview</a>
           <a href="#community-overview" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community overview</a>
