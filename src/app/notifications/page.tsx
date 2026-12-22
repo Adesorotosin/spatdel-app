@@ -32,6 +32,7 @@ export default function NotificationsPage() {
   const router = useRouter();
   const [supabase] = useState(() => createClient());
   const [userId, setUserId] = useState("");
+  const [role, setRole] = useState("");
   const [items, setItems] = useState<Notice[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
   const [loading, setLoading] = useState(true);
@@ -61,12 +62,16 @@ export default function NotificationsPage() {
       if (!active) return;
       if (authError || !data.user) { router.replace("/login"); return; }
       setUserId(data.user.id);
+      const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
+      if (!active) return;
+      setRole(profile?.role ?? "");
       await load(data.user.id);
     }
     void init();
     return () => { active = false; };
   }, [load, router, supabase]);
 
+  const dashboardHref = role === "chairman" ? "/chairman" : role === "admin" ? "/admin" : role === "agent" || role === "landlord" ? "/agent" : "/account";
   const unread = useMemo(() => items.filter((item) => !item.read_at).length, [items]);
   const visible = useMemo(() => filter === "unread" ? items.filter((item) => !item.read_at) : items, [filter, items]);
 
@@ -100,7 +105,7 @@ export default function NotificationsPage() {
     <main className="min-h-screen bg-[#f5f8f6] text-[#102f46]">
       <header className="sticky top-0 z-40 border-b border-[#e5ebe8] bg-white/95 backdrop-blur-xl">
         <div className="spatdel-page-container flex h-[72px] items-center justify-between">
-          <button onClick={() => router.push("/account")} className="inline-flex items-center gap-2 text-sm font-bold text-[#52675e] hover:text-[#087b62]"><ArrowLeft size={18} /> Dashboard</button>
+          <button onClick={() => router.push(dashboardHref)} className="inline-flex items-center gap-2 text-sm font-bold text-[#52675e] hover:text-[#087b62]"><ArrowLeft size={18} /> Dashboard</button>
           <button onClick={() => router.push("/")} className="inline-flex items-center gap-2 text-sm font-bold text-[#087b62]"><Home size={17} /> <span className="hidden sm:inline">Find homes</span></button>
         </div>
       </header>
@@ -130,7 +135,7 @@ export default function NotificationsPage() {
             : visible.length === 0 ? <div className="rounded-3xl border border-[#dce7e0] bg-white px-6 py-16 text-center"><div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e8f4ed] text-[#087b62]"><Bell size={25} /></div><h2 className="mt-4 text-lg font-extrabold">{filter === "unread" ? "You're all caught up" : "Nothing to notify you about yet"}</h2><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#687987]">New property review updates and messages will appear here.</p>{filter === "all" && <button onClick={() => router.push("/")} className="mt-5 rounded-full bg-[#087b62] px-5 py-2.5 text-sm font-bold text-white">Explore properties</button>}</div>
             : visible.map((item) => <article key={item.id} className={`rounded-2xl border bg-white p-4 sm:p-5 ${item.read_at ? "border-[#e1e9e4]" : "border-[#a9d4bf] shadow-[0_5px_20px_rgba(8,123,98,0.06)]"}`}><div className="flex items-start gap-3 sm:gap-4"><div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${item.type === "property_review" ? "bg-[#e8f4ed] text-[#087b62]" : item.type === "new_message" ? "bg-[#e8f0f4] text-[#102f46]" : "bg-[#fff4d6] text-[#9a7010]"}`}><IconFor type={item.type} /></div><button onClick={() => void openItem(item)} className="min-w-0 flex-1 text-left"><div className="flex flex-wrap items-center gap-2"><h2 className="font-bold">{item.title}</h2>{!item.read_at && <span className="rounded-full bg-[#e8f4ed] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#087b62]">New</span>}</div><p className="mt-1 text-sm leading-6 text-[#687987]">{item.body}</p><p className="mt-2 text-xs font-semibold text-[#8a969f]">{timeLabel(item.created_at)} · {new Date(item.created_at).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" })}</p></button>{!item.read_at && <button onClick={() => void markRead(item)} disabled={Boolean(busy)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#dce7e0] text-[#087b62] hover:bg-[#e8f4ed] disabled:opacity-40" aria-label="Mark notification as read"><Check size={16} /></button>}</div></article>)}
         </div>
-        <div className="mt-8 flex justify-center"><button onClick={() => router.push("/account")} className="rounded-full border border-[#d8e2dc] bg-white px-5 py-2.5 text-sm font-bold text-[#52675e]">Back to dashboard</button></div>
+        <div className="mt-8 flex justify-center"><button onClick={() => router.push(dashboardHref)} className="rounded-full border border-[#d8e2dc] bg-white px-5 py-2.5 text-sm font-bold text-[#52675e]">Back to dashboard</button></div>
       </section>
       <footer className="border-t border-[#dfe4e7] bg-[#102f46] px-5 py-7 text-center text-xs text-[#b9c8d2]">© 2026 SPATDEL. Smart Property &amp; Community.</footer>
     </main>
