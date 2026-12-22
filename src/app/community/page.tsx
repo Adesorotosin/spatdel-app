@@ -287,7 +287,7 @@ export default function CommunityPage() {
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       <header className="sticky top-0 z-20 border-b border-[#102f46]/10 bg-[#f8f7f2]/95 backdrop-blur">
         <div className="spatdel-page-container spatdel-page-container--narrow flex items-center justify-between py-3">
-          <button onClick={() => router.push("/")} className="flex items-center gap-2 text-sm font-bold hover:text-[#087b62]"><ArrowLeft size={18} /> Back to SPATDEL</button>
+          <button onClick={() => router.push(currentRole === "chairman" ? "/chairman" : currentRole === "admin" ? "/admin" : currentRole === "agent" || currentRole === "landlord" ? "/agent" : "/account")} className="flex items-center gap-2 text-sm font-bold hover:text-[#087b62]"><ArrowLeft size={18} /> Back to dashboard</button>
           <img src="/spatdel.png" alt="SPATDEL" className="h-10 w-auto object-contain" />
         </div>
       </header>
