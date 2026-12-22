@@ -1548,7 +1548,7 @@ export default function Home() {
               Verified Lagos listings
             </div>
 
-            <h1 className="max-w-[720px] text-[2.5rem] font-extrabold leading-[1.08] tracking-[-0.045em] sm:mt-6 sm:text-6xl sm:font-black sm:leading-[1.02] sm:tracking-tight lg:text-[clamp(4.5rem,7vw,7rem)]">
+            <h1 className="max-w-[720px] text-[3rem] font-bold leading-[1.04] tracking-[-0.04em] sm:mt-6 sm:text-6xl sm:font-black sm:leading-[1.02] sm:tracking-tight lg:text-[clamp(4.5rem,7vw,7rem)]">
               Rent with
               <span className="block text-[#087b62]">
                 Certainty
