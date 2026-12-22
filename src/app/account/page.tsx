@@ -31,8 +31,6 @@ import {
   Eye,
   XCircle,
   Send,
-  Menu,
-  X,
   Compass,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -84,7 +82,6 @@ export default function AccountPage() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [signingOut, setSigningOut] = useState(false);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [unreadNotificationCount, setUnreadNotificationCount] = useState(0);
 
   // USER ROLE
@@ -811,47 +808,6 @@ export default function AccountPage() {
   return (
     <DashboardShell role="member" userName={getUserName()}>
       <main className="min-h-screen bg-[#f5f8f6] text-[#102f46]">
-      {/* NAVBAR */}
-      <header className="sticky top-0 z-50 border-b border-[#e5ebe8] bg-white/95 shadow-[0_4px_24px_rgba(16,47,70,0.04)] backdrop-blur-xl">
-        <div className="spatdel-page-container flex h-[76px] items-center justify-between">
-          <button onClick={goHome} className="flex shrink-0 items-center" aria-label="SPATDEL home">
-            <img src="/spatdel.png" alt="SPATDEL" className="h-12 w-auto object-contain" />
-          </button>
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-            <button onClick={goHome} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find homes</button>
-            <button onClick={() => router.push("/community")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Community</button>
-            <button onClick={() => router.push("/communities")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Find community</button>
-            <button onClick={() => router.push("/messages")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Messages</button>
-            <button onClick={() => router.push("/notifications")} className="relative inline-flex items-center gap-1.5 text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]"><Bell size={15} /> Notifications{unreadNotificationCount > 0 && <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#d94b4b] px-1.5 py-0.5 text-[10px] font-extrabold leading-none text-white">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</span>}</button>
-            <button onClick={() => router.push("/profile/edit")} className="text-sm font-semibold text-[#64756f] transition hover:text-[#087b62]">Profile</button>
-          </nav>
-          <div className="hidden items-center gap-3 md:flex">
-            <button onClick={() => router.push("/agent")} className="inline-flex items-center gap-2 rounded-full bg-[#087b62] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#066b55]">
-              <Home size={16} /> Post a property
-            </button>
-            <button onClick={handleSignOut} disabled={signingOut} aria-label="Sign out" title="Sign out" className="flex h-11 w-11 items-center justify-center rounded-full border border-[#e0e8e4] bg-white text-[#66766f] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50">
-              <LogOut size={17} />
-            </button>
-          </div>
-          <button type="button" onClick={() => setMobileNavOpen((open) => !open)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#e0e8e4] bg-white text-[#102f46] md:hidden" aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}>
-            {mobileNavOpen ? <X size={21} /> : <Menu size={21} />}
-          </button>
-        </div>
-        {mobileNavOpen && (
-          <div className="border-t border-[#edf1ee] bg-white px-5 py-4 shadow-lg md:hidden">
-            <nav className="mx-auto flex max-w-[1400px] flex-col gap-1" aria-label="Mobile navigation">
-              <button onClick={() => { goHome(); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Find homes</button>
-              <button onClick={() => { router.push("/community"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Community</button>
-              <button onClick={() => { router.push("/messages"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Messages</button>
-              <button onClick={() => { router.push("/notifications"); setMobileNavOpen(false); }} className="flex items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]"><span>Notifications</span>{unreadNotificationCount > 0 && <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#d94b4b] px-1.5 py-1 text-[10px] font-extrabold leading-none text-white">{unreadNotificationCount > 99 ? "99+" : unreadNotificationCount}</span>}</button>
-              <button onClick={() => { router.push("/profile/edit"); setMobileNavOpen(false); }} className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-[#40554d] hover:bg-[#f2f7f4]">Profile settings</button>
-              <button onClick={() => { router.push("/agent"); setMobileNavOpen(false); }} className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#087b62] px-4 py-3 text-sm font-bold text-white"><Home size={16} /> Post a property</button>
-              <button onClick={handleSignOut} disabled={signingOut} className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold text-red-600 hover:bg-red-50"><LogOut size={16} /> {signingOut ? "Signing out..." : "Sign out"}</button>
-            </nav>
-          </div>
-        )}
-      </header>
-
       {/* CONTENT */}
       <section className="spatdel-page-container py-8 lg:py-11">
         {/* DASHBOARD HEADER */}
