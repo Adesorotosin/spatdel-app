@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Bell, Building2, ChevronLeft, ChevronRight, Crown, LayoutDashboard,
-  LogOut, Menu, MessageSquare, Megaphone, Users, X,
+  LogOut, Menu, MessageSquare, Megaphone, Users, Wallet, X,
 } from "lucide-react";
 import GlobalNotificationBell from "@/components/GlobalNotificationBell";
 import { createClient } from "@/lib/supabase/client";
@@ -28,22 +28,26 @@ const navigation: Record<DashboardRole, { label: string; href: string; icon: typ
     { label: "Announcements", href: "/community/announcements", icon: Megaphone },
     { label: "Messages", href: "/messages", icon: MessageSquare },
     { label: "Notifications", href: "/notifications", icon: Bell },
+    { label: "Wallet", href: "/wallet", icon: Wallet },
   ],
   admin: [
     { label: "Overview", href: "/admin", icon: LayoutDashboard },
     { label: "Communities", href: "/communities", icon: Building2 },
+    { label: "Wallet Management", href: "/admin/wallet", icon: Wallet },
     { label: "Messages", href: "/messages", icon: MessageSquare },
     { label: "Notifications", href: "/notifications", icon: Bell },
   ],
   agent: [
     { label: "Overview", href: "/agent", icon: LayoutDashboard },
     { label: "My properties", href: "/my-properties", icon: Building2 },
+    { label: "Wallet", href: "/wallet", icon: Wallet },
     { label: "Messages", href: "/messages", icon: MessageSquare },
     { label: "Notifications", href: "/notifications", icon: Bell },
   ],
   member: [
     { label: "Overview", href: "/account", icon: LayoutDashboard },
     { label: "My community", href: "/community", icon: Users },
+    { label: "Wallet", href: "/wallet", icon: Wallet },
     { label: "Announcements", href: "/community/announcements", icon: Megaphone },
     { label: "Messages", href: "/messages", icon: MessageSquare },
     { label: "Notifications", href: "/notifications", icon: Bell },
