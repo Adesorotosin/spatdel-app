@@ -6,6 +6,8 @@ type LeafletMap = {
   setView: (center: [number, number], zoom: number) => LeafletMap;
   remove: () => void;
   scrollWheelZoom: { disable: () => void };
+  zoomIn: () => void;
+  zoomOut: () => void;
   addControl: (control: unknown) => void;
 };
 
@@ -28,6 +30,7 @@ const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
 export default function SpatdelHeroMap() {
   const mapElement = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<LeafletMap | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const [mapError, setMapError] = useState(false);
 
@@ -73,7 +76,7 @@ export default function SpatdelHeroMap() {
           zoom: 11,
           minZoom: 9,
           maxZoom: 19,
-          zoomControl: true,
+          zoomControl: false,
           scrollWheelZoom: false,
           doubleClickZoom: true,
           touchZoom: true,
@@ -85,6 +88,7 @@ export default function SpatdelHeroMap() {
         }).addTo(map);
 
         L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
+        mapRef.current = map;
         setMapReady(true);
       } catch (error) {
         console.error("SPATDEL map could not be loaded:", error);
@@ -97,6 +101,7 @@ export default function SpatdelHeroMap() {
     return () => {
       cancelled = true;
       map?.remove();
+      mapRef.current = null;
     };
   }, []);
 
@@ -116,6 +121,12 @@ export default function SpatdelHeroMap() {
       </div>
 
       <div ref={mapElement} className="h-[430px] w-full bg-[#e8eee8]" aria-label="Interactive street map of Lagos, Nigeria" />
+      <div className="absolute right-4 top-4 z-[500] flex flex-col overflow-hidden rounded-lg border border-white/80 bg-white/95 shadow-lg">
+        <button type="button" onClick={() => mapRef.current?.zoomIn()} className="flex h-10 w-10 items-center justify-center text-xl font-semibold text-[#102f46] transition hover:bg-[#e4f5ee]" aria-label="Zoom in">+</button>
+        <span className="h-px bg-[#102f46]/10" />
+        <button type="button" onClick={() => mapRef.current?.zoomOut()} className="flex h-10 w-10 items-center justify-center text-xl font-semibold text-[#102f46] transition hover:bg-[#e4f5ee]" aria-label="Zoom out">−</button>
+      </div>
+
 
       {!mapReady && !mapError && (
         <div className="absolute inset-0 z-[400] flex items-center justify-center bg-[#e8eee8]/90 text-sm font-bold text-[#102f46]">
