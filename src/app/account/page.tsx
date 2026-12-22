@@ -36,6 +36,7 @@ import {
   Compass,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import DashboardShell from "@/components/DashboardShell";
 
 type UserRole = "tenant" | "agent" | "landlord" | "admin";
 
@@ -808,7 +809,8 @@ export default function AccountPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f5f8f6] text-[#102f46]">
+    <DashboardShell role="member" userName={getUserName()}>
+      <main className="min-h-screen bg-[#f5f8f6] text-[#102f46]">
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-[#e5ebe8] bg-white/95 shadow-[0_4px_24px_rgba(16,47,70,0.04)] backdrop-blur-xl">
         <div className="spatdel-page-container flex h-[76px] items-center justify-between">
@@ -1823,6 +1825,7 @@ export default function AccountPage() {
         </p>
       </footer>
     </main>
+    </DashboardShell>
   );
 }
 
