@@ -23,6 +23,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import DashboardShell from "@/components/DashboardShell";
 
 type UserRole = "tenant" | "agent" | "landlord" | "chairman" | "admin";
 
@@ -894,7 +895,8 @@ export default function AdminDashboard() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f7f6] text-[#142c28]">
+    <DashboardShell role="admin" userName={profile?.full_name}>
+      <main className="min-h-screen bg-[#f4f7f6] text-[#142c28]">
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-[#102f46]/10 bg-white/95 shadow-sm backdrop-blur-xl">
         <div className="spatdel-page-container flex h-[76px] items-center justify-between">
@@ -2139,6 +2141,7 @@ export default function AdminDashboard() {
         </div>
       )}
     </main>
+    </DashboardShell>
   );
 }
 
