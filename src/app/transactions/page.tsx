@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Clock3, RefreshCw, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import DashboardShell from "@/components/DashboardShell";
@@ -30,7 +30,7 @@ const label = (status: string) => status.replaceAll("_", " ");
 
 export default function TransactionsPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [createdNotice, setCreatedNotice] = useState(false);
   const [supabase] = useState(() => createClient());
   const [role, setRole] = useState<"member" | "agent">("member");
   const [name, setName] = useState("SPATDEL account");
@@ -86,7 +86,7 @@ export default function TransactionsPage() {
     setLoading(false);
   }, [router, supabase]);
 
-  useEffect(() => { void loadTransactions(); }, [loadTransactions]);
+  useEffect(() => { setCreatedNotice(new URLSearchParams(window.location.search).get("created") === "1"); }, []);\n  useEffect(() => { void loadTransactions(); }, [loadTransactions]);
 
   const propertyById = useMemo(() => new Map(properties.map((item) => [item.id, item])), [properties]);
   const buyerCount = transactions.filter((item) => item.buyer_id === userId).length;
@@ -106,7 +106,7 @@ export default function TransactionsPage() {
           </button>
         </div>
 
-        {searchParams.get("created") === "1" && (
+        {createdNotice && (
           <div role="status" className="rounded-xl border border-[#cfe6d6] bg-[#edf7f0] p-4 text-sm text-[#245b3e]">
             Your transaction request has been created. The property owner can now review it. No payment has been made or collected.
           </div>
