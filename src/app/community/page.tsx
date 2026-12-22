@@ -165,11 +165,6 @@ export default function CommunityPage() {
     event.preventDefault(); setError(""); setNotice("");
     const body = postDraft.trim();
     if ((!body && !postImage) || !userId || sending) return;
-    const propertyAdPattern = /\b(for sale|house for sale|home for sale|property for sale|land for sale|selling (?:a |my |the )?(?:house|home|property|land)|buy (?:this )?(?:house|home|property|land)|real estate listing|rent(?:al)? (?:available|available now|house|apartment|flat)|to let|available for rent|bedroom apartment for rent)\b/i;
-    if (currentRole === "chairman" && propertyAdPattern.test(body)) {
-      setError("Chairmen cannot advertise houses, land, or rentals in Community Pulse. Agents and landlords should use SPATDEL property listings for advertisements.");
-      return;
-    }
     setSending(true);
     let imageUrl: string | null = null;
     if (postImage) {
@@ -313,7 +308,7 @@ export default function CommunityPage() {
               <h2 className="text-lg font-black">Start a conversation</h2>
               <p className="mt-1 text-xs leading-5 text-[#71808a]">Ask a question, share a local update, or give housing advice.</p>
               <textarea value={postDraft} onChange={(e) => setPostDraft(e.target.value.slice(0, 3000))} maxLength={3000} rows={4} placeholder="Add a caption or community update..." className="mt-4 w-full resize-y rounded-xl border border-[#102f46]/15 bg-[#f8f7f2] p-3 text-sm outline-none focus:border-[#087b62]" />
-              <div className="mt-2 flex items-center justify-between text-[11px] text-[#71808a]"><span>{currentRole === "chairman" ? "Community updates only. Property adverts are blocked." : "Only admins and chairmen can publish community updates."}</span><span>{postDraft.length}/3000 · caption required</span></div>
+              <div className="mt-2 flex items-center justify-between text-[11px] text-[#71808a]"><span>{currentRole === "chairman" ? "Share community updates, questions, and local housing discussions." : "Only admins and chairmen can publish community updates."}</span><span>{postDraft.length}/3000 · caption required</span></div>
               <input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; if (!file) return; if (!file.type.startsWith("image/")) { setError("Choose an image file."); return; } if (file.size > 5 * 1024 * 1024) { setError("Choose an image under 5 MB."); e.target.value = ""; return; } setPostImage(file); setPostImagePreview(URL.createObjectURL(file)); setError(""); }} />
               <button type="button" onClick={() => imageInputRef.current?.click()} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-[#102f46]/15 px-3 py-2 text-sm font-bold hover:border-[#087b62]"><ImagePlus size={17} /> {postImage ? "Change picture" : "Add picture"}</button>
               {postImagePreview && <div className="mt-3 overflow-hidden rounded-xl border border-[#102f46]/10"><div className="flex items-center justify-between bg-[#f8f7f2] px-3 py-2 text-xs font-bold"><span>Picture preview</span><button type="button" onClick={() => { setPostImage(null); setPostImagePreview(""); if (imageInputRef.current) imageInputRef.current.value = ""; }} aria-label="Remove selected picture" className="rounded p-1 hover:bg-white"><X size={15} /></button></div><img src={postImagePreview} alt="Preview of community post" className="max-h-64 w-full object-contain bg-black/5" /><p className="px-3 py-2 text-xs text-[#71808a]">Your caption above will appear with this picture.</p></div>}
