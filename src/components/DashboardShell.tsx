@@ -87,15 +87,22 @@ export default function DashboardShell({ role, userName, children }: DashboardSh
       )}
 
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-[268px] flex-col border-r border-[#e0e9e3] bg-white transition-all duration-200 lg:translate-x-0 ${collapsed ? "lg:w-[84px]" : ""} ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
-        <div className="flex h-[88px] items-center justify-between border-b border-[#edf1ee] px-5">
-          <Link href="/" className="flex min-w-0 items-center gap-3">
-            <Image src="/spatdel.png" alt="SPATDEL" width={72} height={72} priority className="h-16 w-16 shrink-0 object-contain" />
-            <span className={`min-w-0 ${collapsed ? "lg:hidden" : ""}`}>
-              <span className="block text-sm font-semibold tracking-tight text-[#365247]">Your community, connected</span>
+        <div className={`relative flex h-[184px] shrink-0 flex-col items-center justify-center gap-2 border-b border-[#edf1ee] px-3 py-5 ${collapsed ? "lg:h-[112px]" : ""}`}>
+          <Link href="/" aria-label="SPATDEL home" className="flex min-w-0 flex-col items-center justify-center gap-2 text-center">
+            <Image
+              src="/spatdel.png"
+              alt="SPATDEL"
+              width={128}
+              height={128}
+              priority
+              className={`h-28 w-28 shrink-0 object-contain ${collapsed ? "lg:h-14 lg:w-14" : ""}`}
+            />
+            <span className={`text-sm font-semibold tracking-tight text-[#365247] ${collapsed ? "lg:hidden" : ""}`}>
+              Your community, connected
             </span>
           </Link>
-          <button type="button" onClick={() => setMobileOpen(false)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Close menu"><X size={19}/></button>
-          <button type="button" onClick={() => setCollapsed((value) => !value)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:inline-flex" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>{collapsed ? <ChevronRight size={18}/> : <ChevronLeft size={18}/>}</button>
+          <button type="button" onClick={() => setMobileOpen(false)} className="absolute right-3 top-3 rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Close menu"><X size={19}/></button>
+          <button type="button" onClick={() => setCollapsed((value) => !value)} className="absolute right-3 top-3 hidden rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:inline-flex" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>{collapsed ? <ChevronRight size={18}/> : <ChevronLeft size={18}/>}</button>
         </div>
 
         <div className={`px-5 pb-3 pt-6 ${collapsed ? "lg:hidden" : ""}`}>
