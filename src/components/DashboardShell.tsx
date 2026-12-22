@@ -24,6 +24,7 @@ const navigation: Record<DashboardRole, { label: string; href: string; icon: typ
   chairman: [
     { label: "Overview", href: "/chairman", icon: LayoutDashboard },
     { label: "Leadership team", href: "/chairman/leadership", icon: Crown },
+    { label: "Transactions", href: "/transactions", icon: Wallet },
     { label: "Community Pulse", href: "/community", icon: Users },
     { label: "Announcements", href: "/community/announcements", icon: Megaphone },
     { label: "Messages", href: "/messages", icon: MessageSquare },
@@ -40,6 +41,7 @@ const navigation: Record<DashboardRole, { label: string; href: string; icon: typ
   agent: [
     { label: "Overview", href: "/agent", icon: LayoutDashboard },
     { label: "My properties", href: "/my-properties", icon: Building2 },
+    { label: "Transactions", href: "/transactions", icon: Wallet },
     { label: "Wallet", href: "/wallet", icon: Wallet },
     { label: "Messages", href: "/messages", icon: MessageSquare },
     { label: "Notifications", href: "/notifications", icon: Bell },
@@ -47,6 +49,7 @@ const navigation: Record<DashboardRole, { label: string; href: string; icon: typ
   member: [
     { label: "Overview", href: "/account", icon: LayoutDashboard },
     { label: "My community", href: "/community", icon: Users },
+    { label: "Transactions", href: "/transactions", icon: Wallet },
     { label: "Wallet", href: "/wallet", icon: Wallet },
     { label: "Announcements", href: "/community/announcements", icon: Megaphone },
     { label: "Messages", href: "/messages", icon: MessageSquare },
