@@ -890,18 +890,6 @@ export default function AdminDashboard() {
   return (
     <DashboardShell role="admin" userName={profile?.full_name}>
       <main className="min-h-screen bg-[#f4f7f6] text-[#142c28]">
-      <nav aria-label="Admin sections" className="relative z-10 -mx-4 border-b border-[#102f46]/10 bg-white/90 backdrop-blur-lg sm:-mx-6 lg:-mx-8">
-        <div className="spatdel-page-container flex gap-2 overflow-x-auto py-3 text-xs font-bold text-[#61736e]">
-          <a href="#overview" className="shrink-0 rounded-full bg-[#e7f3ed] px-4 py-2 text-[#087b62]">Overview</a>
-          <a href="#community-overview" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community overview</a>
-          <a href="#chairman-applications" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Community setup</a>
-          <a href="#community-people" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Chairmen & members</a>
-          <a href="#community-moderation" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Reports</a>
-          <a href="#user-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Users</a>
-          <a href="#property-management" className="shrink-0 rounded-full px-4 py-2 transition hover:bg-[#f1f5f2] hover:text-[#087b62]">Properties</a>
-        </div>
-      </nav>
-
       {/* CONTENT */}
       <section id="overview" className="spatdel-page-container py-8 sm:py-10">
         {/* TITLE */}
