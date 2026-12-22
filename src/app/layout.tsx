@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   title: "SPATDEL",
   description: "A better way to manage property and community living.",
   icons: {
-    icon: [{ url: "/spatdel.png", type: "image/png" }],
-    shortcut: ["/spatdel.png"],
-    apple: [{ url: "/spatdel.png", type: "image/png" }],
+    icon: [{ url: "/spatdel-icon.svg", type: "image/svg+xml" }],
+    shortcut: ["/spatdel-icon.svg"],
+    apple: [{ url: "/spatdel-icon.svg", type: "image/svg+xml" }],
   },
 };
 
