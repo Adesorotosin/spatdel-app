@@ -79,6 +79,13 @@ export default function Home() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [propertiesLoading, setPropertiesLoading] = useState(true);
   const [propertiesError, setPropertiesError] = useState("");
+  const [query, setQuery] = useState("");
+  const [purpose, setPurpose] = useState<"all" | "rent" | "sale">("all");
+  const visible = properties.filter(
+    (p) =>
+      (purpose === "all" || p.listing_purpose === purpose) &&
+      `${p.title} ${p.location ?? ""}`.toLowerCase().includes(query.trim().toLowerCase())
+  );
 
   const [selectedProperty, setSelectedProperty] =
     useState<Property | null>(null);
@@ -1162,7 +1169,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-[#102f46]/10 bg-[#f8f7f2]/95 backdrop-blur">
-        <div className="spatdel-page-container flex items-center justify-between py-3">
+        <div className="spatdel-page-container flex items-center justify-between py-2 sm:py-3">
           <button
             onClick={() =>
               scrollToSection("top")
@@ -1172,7 +1179,7 @@ export default function Home() {
             <img
               src="/spatdel.png"
               alt="SPATDEL"
-              className="h-14 w-auto object-contain"
+              className="h-9 w-auto object-contain sm:h-14"
             />
           </button>
 
@@ -1532,16 +1539,16 @@ export default function Home() {
       {/* HERO */}
       <section
         id="top"
-        className="spatdel-page-container py-16 sm:py-24"
+        className="spatdel-page-container pt-5 pb-4 sm:py-24"
       >
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-md bg-[#fff0e8] px-3 py-2 text-[9px] font-black uppercase tracking-wide text-[#f05a00]">
+            <div className="hidden items-center gap-2 rounded-md bg-[#fff0e8] sm:inline-flex px-3 py-2 text-[9px] font-black uppercase tracking-wide text-[#f05a00]">
               <ShieldCheck size={13} />
-              No Zero-Scam Guarantee
+              Verified Lagos listings
             </div>
 
-            <h1 className="mt-6 max-w-[720px] text-5xl font-black leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-[720px] text-5xl font-black leading-[1.02] tracking-tight sm:mt-6 sm:text-6xl lg:text-[clamp(4.5rem,7vw,7rem)]">
               Rent with
               <span className="block text-[#087b62]">
                 Certainty
@@ -1549,14 +1556,39 @@ export default function Home() {
               in Lagos.
             </h1>
 
-            <p className="mt-6 max-w-[650px] text-sm leading-7 text-[#63717a] sm:text-base">
+            <p className="mt-2 max-w-[650px] sm:mt-6 text-sm leading-7 text-[#63717a] sm:text-base">
               Find verified homes, understand flood
               and power conditions, connect with
               property professionals and make smarter
               housing decisions.
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-5 max-w-[620px]">
+              <input
+                type="search"
+                enterKeyHint="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && scrollToSection("homes")}
+                placeholder="Search area or property"
+                aria-label="Search area or property"
+                className="h-12 w-full rounded-full border border-[#102f46]/15 bg-white px-5 text-base shadow-sm outline-none focus:border-[#087b62]"
+              />
+              <div className="mt-3 flex gap-2">
+                {(["all", "rent", "sale"] as const).map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => setPurpose(option)}
+                    aria-pressed={purpose === option}
+                    className={`rounded-full border px-4 py-2 text-sm font-semibold ${purpose === option ? "border-[#102f46] bg-[#102f46] text-white" : "border-[#102f46]/15 bg-white"}`}
+                  >
+                    {option === "all" ? "All" : option === "rent" ? "Rent" : "Buy"}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 hidden gap-3 sm:flex">
               <button
                 onClick={() =>
                   scrollToSection(
@@ -1584,7 +1616,7 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="mt-10 grid max-w-[620px] grid-cols-3 gap-4 border-t border-[#102f46]/10 pt-7">
+            <div className="mt-10 hidden sm:grid max-w-[620px] grid-cols-3 gap-4 border-t border-[#102f46]/10 pt-7">
               <div>
                 <p className="text-2xl font-black">
                   {propertiesLoading || propertiesError ? "—" : properties.length}
@@ -1617,7 +1649,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative hidden lg:block">
             <SpatdelHeroMap />
             <p className="mt-3 text-[10px] leading-5 text-[#71808a]">
               Explore real streets and neighbourhoods across Lagos. Verified property pins will appear when approved listings include precise map coordinates.
@@ -1629,7 +1661,7 @@ export default function Home() {
       {/* TRUST MARQUEE */}
       <section
         aria-label="SPATDEL platform features"
-        className="overflow-hidden border-y border-[#102f46]/10 bg-white py-6"
+        className="hidden sm:block overflow-hidden border-y border-[#102f46]/10 bg-white py-6"
       >
         <div className="spatdel-marquee">
           <div className="spatdel-marquee-track">
@@ -1684,11 +1716,252 @@ export default function Home() {
         </div>
       </section>
 
+      {/* PROPERTIES */}
+      <section
+        id="homes"
+        className="spatdel-page-container scroll-mt-16 pt-3 pb-10 sm:pb-24"
+      >
+        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <span className="rounded-md bg-[#fff0e8] px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-[#f05a00]">
+              Verified Properties
+            </span>
+
+            <h2 className="text-xl font-bold sm:mt-5 sm:text-4xl sm:font-black">
+              Verified Homes in Lagos
+            </h2>
+
+            <p className="mt-3 text-sm text-[#71808a]">
+              Real homes. Real information. Verified before
+              you rent.
+            </p>
+          </div>
+
+          <button
+            onClick={() =>
+              scrollToSection(
+                "homes"
+              )
+            }
+            className="hidden items-center gap-2 text-sm font-bold text-[#087b62] sm:flex"
+          >
+            View all homes
+            <ArrowRight size={16} />
+          </button>
+        </div>
+
+        {saveError && (
+          <div className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+            <span>
+              {saveError}
+            </span>
+
+            <button
+              onClick={() =>
+                setSaveError("")
+              }
+              className="font-black"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        <div className="grid gap-7 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          {propertiesLoading ? (
+            <div className="col-span-full rounded-xl border border-[#102f46]/10 bg-white p-10 text-center">
+              <p className="text-sm font-bold">
+                Loading verified homes...
+              </p>
+
+              <p className="mt-2 text-xs text-[#71808a]">
+                Getting the latest properties from SPATDEL.
+              </p>
+            </div>
+          ) : propertiesError ? (
+            <div className="col-span-full rounded-xl border border-red-200 bg-white p-10 text-center">
+              <p className="text-sm font-bold text-red-600">
+                {propertiesError}
+              </p>
+            </div>
+          ) : visible.length === 0 ? (
+            <div className="col-span-full rounded-xl border border-[#102f46]/10 bg-white p-10 text-center">
+              <p className="text-sm font-bold">
+                No homes to show.
+              </p>
+
+              <p className="mt-2 text-xs text-[#71808a]">
+                Try another area or filter.
+              </p>
+            </div>
+          ) : (
+            visible.map(
+              (property) => {
+                const saved =
+                  isPropertySaved(
+                    property.id
+                  );
+
+                const saving =
+                  savingPropertyId ===
+                  property.id;
+
+                return (
+                  <article
+                    key={
+                      property.id
+                    }
+                    className="group relative sm:overflow-hidden sm:rounded-xl sm:border sm:border-[#102f46]/10 sm:bg-white sm:shadow-sm sm:hover:shadow-xl"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-xl sm:aspect-auto sm:h-48 sm:rounded-none">
+                      <img
+                        src={
+                          property.image
+                        }
+                        alt={
+                          property.title
+                        }
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+
+                      <span
+                        className={`absolute left-3 top-3 rounded-md px-2 py-1 text-[8px] font-black text-white ${
+                          property.verified
+                            ? "bg-[#087b62]"
+                            : "bg-[#71808a]"
+                        }`}
+                      >
+                        {property.verified
+                          ? "VERIFIED"
+                          : "PENDING"}
+                      </span>
+
+                      <span className="absolute bottom-3 left-3 rounded-md bg-black/60 px-2 py-1 text-[8px] font-bold text-white backdrop-blur">
+                        {property.listing_purpose === "sale" ? "FOR SALE" : property.listing_purpose === "rent" ? "FOR RENT" : property.type || `${property.beds} BED`}
+                      </span>
+
+                      <button
+                        onClick={() =>
+                          toggleSaveProperty(
+                            property
+                          )
+                        }
+                        disabled={
+                          saving
+                        }
+                        aria-label={
+                          saved
+                            ? "Remove saved property"
+                            : "Save property"
+                        }
+                        className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition ${
+                          saved
+                            ? "bg-[#f05a00] text-white"
+                            : "bg-white/90 text-[#102f46] hover:bg-white"
+                        } ${
+                          saving
+                            ? "cursor-not-allowed opacity-60"
+                            : ""
+                        }`}
+                      >
+                        <Heart
+                          size={
+                            17
+                          }
+                          fill={
+                            saved
+                              ? "currentColor"
+                              : "none"
+                          }
+                        />
+                      </button>
+                    </div>
+
+                    <div className="px-1 pt-3 sm:p-4">
+                      <h3 className="text-sm font-black leading-5">
+                        {
+                          property.title
+                        }
+                      </h3>
+
+                      <p className="mt-1 flex items-center gap-1 text-[10px] text-[#71808a]">
+                        <MapPin
+                          size={
+                            11
+                          }
+                        />
+                        {property.location ||
+                          "Lagos"}
+                      </p>
+
+                      <p className="mt-4 text-lg font-black text-[#087b62]">
+                        {
+                          getDisplayedPrice(property.price)
+                        }
+                        {getOriginalPrice(property.price) && (
+                          <span className="ml-2 text-xs font-semibold text-[#9aa4aa] line-through decoration-2">
+                            {getOriginalPrice(property.price)}
+                          </span>
+                        )}
+
+                        <span className="text-[9px] font-medium text-[#71808a]">
+                          {property.listing_purpose !== "sale" && " / year"}
+                        </span>
+                      </p>
+
+                      <div className="mt-2 grid grid-cols-2 gap-2 text-[11px]">
+                        <div className="rounded-md bg-[#e4f5ee] px-2 py-2 text-[#087b62]">
+                          <span className="block text-[#71808a]">
+                            Flood Risk
+                          </span>
+
+                          <b>
+                            {property.flood_risk ||
+                              property.flood}
+                          </b>
+                        </div>
+
+                        <div className="rounded-md bg-[#fff0e8] px-2 py-2 text-[#f05a00]">
+                          <span className="block text-[#71808a]">
+                            Power
+                          </span>
+
+                          <b>
+                            {property.power_hours ||
+                              property.power}
+                          </b>
+                        </div>
+                      </div>
+
+                      <button
+                        onClick={() =>
+                          setSelectedProperty(
+                            property
+                          )
+                        }
+                        className="absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-[#102f46] text-xs font-bold text-white opacity-0 focus-visible:opacity-30 sm:static sm:mt-4 sm:w-full sm:rounded-lg sm:py-3 sm:opacity-100 sm:hover:bg-[#174763]"
+                      >
+                        View Property
+                        <ArrowRight
+                          size={
+                            14
+                          }
+                        />
+                      </button>
+                    </div>
+                  </article>
+                );
+              }
+            )
+          )}
+        </div>
+      </section>
+
       {/* SPIN & EARN — visible to guests and tenants only */}
       {(!authLoading && (!user || (!roleLoading && userRole === "tenant"))) && (
       <section
         id="spin"
-        className="spatdel-page-container py-24"
+        className="spatdel-page-container py-10 sm:py-24"
       >
         <div className="rounded-2xl border border-[#19b87a]/50 bg-white p-6 shadow-sm sm:p-10">
           <div className="mb-10 max-w-[750px]">
@@ -1889,261 +2162,18 @@ export default function Home() {
 
       )}
       
-      {/* PROPERTIES */}
-      <section
-        id="homes"
-        className="spatdel-page-container pb-24"
-      >
-        <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <span className="rounded-md bg-[#fff0e8] px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-[#f05a00]">
-              Verified Properties
-            </span>
-
-            <h2 className="mt-5 text-3xl font-black sm:text-4xl">
-              Verified Homes in Lagos
-            </h2>
-
-            <p className="mt-3 text-sm text-[#71808a]">
-              Real homes. Real information. Verified before
-              you rent.
-            </p>
-          </div>
-
-          <button
-            onClick={() =>
-              scrollToSection(
-                "homes"
-              )
-            }
-            className="flex items-center gap-2 text-sm font-bold text-[#087b62]"
-          >
-            View all homes
-            <ArrowRight size={16} />
-          </button>
-        </div>
-
-        {saveError && (
-          <div className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
-            <span>
-              {saveError}
-            </span>
-
-            <button
-              onClick={() =>
-                setSaveError("")
-              }
-              className="font-black"
-            >
-              ✕
-            </button>
-          </div>
-        )}
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {propertiesLoading ? (
-            <div className="col-span-full rounded-xl border border-[#102f46]/10 bg-white p-10 text-center">
-              <p className="text-sm font-bold">
-                Loading verified homes...
-              </p>
-
-              <p className="mt-2 text-xs text-[#71808a]">
-                Getting the latest properties from SPATDEL.
-              </p>
-            </div>
-          ) : propertiesError ? (
-            <div className="col-span-full rounded-xl border border-red-200 bg-white p-10 text-center">
-              <p className="text-sm font-bold text-red-600">
-                {propertiesError}
-              </p>
-            </div>
-          ) : properties.length ===
-            0 ? (
-            <div className="col-span-full rounded-xl border border-[#102f46]/10 bg-white p-10 text-center">
-              <p className="text-sm font-bold">
-                No properties available yet.
-              </p>
-
-              <p className="mt-2 text-xs text-[#71808a]">
-                New verified homes will appear here.
-              </p>
-            </div>
-          ) : (
-            properties.map(
-              (property) => {
-                const saved =
-                  isPropertySaved(
-                    property.id
-                  );
-
-                const saving =
-                  savingPropertyId ===
-                  property.id;
-
-                return (
-                  <article
-                    key={
-                      property.id
-                    }
-                    className="group overflow-hidden rounded-xl border border-[#102f46]/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-                  >
-                    <div className="relative h-48 overflow-hidden">
-                      <img
-                        src={
-                          property.image
-                        }
-                        alt={
-                          property.title
-                        }
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
-
-                      <span
-                        className={`absolute left-3 top-3 rounded-md px-2 py-1 text-[8px] font-black text-white ${
-                          property.verified
-                            ? "bg-[#087b62]"
-                            : "bg-[#71808a]"
-                        }`}
-                      >
-                        {property.verified
-                          ? "VERIFIED"
-                          : "PENDING"}
-                      </span>
-
-                      <span className="absolute bottom-3 left-3 rounded-md bg-black/60 px-2 py-1 text-[8px] font-bold text-white backdrop-blur">
-                        {property.listing_purpose === "sale" ? "FOR SALE" : property.listing_purpose === "rent" ? "FOR RENT" : property.type || `${property.beds} BED`}
-                      </span>
-
-                      <button
-                        onClick={() =>
-                          toggleSaveProperty(
-                            property
-                          )
-                        }
-                        disabled={
-                          saving
-                        }
-                        aria-label={
-                          saved
-                            ? "Remove saved property"
-                            : "Save property"
-                        }
-                        className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full backdrop-blur transition ${
-                          saved
-                            ? "bg-[#f05a00] text-white"
-                            : "bg-white/90 text-[#102f46] hover:bg-white"
-                        } ${
-                          saving
-                            ? "cursor-not-allowed opacity-60"
-                            : ""
-                        }`}
-                      >
-                        <Heart
-                          size={
-                            17
-                          }
-                          fill={
-                            saved
-                              ? "currentColor"
-                              : "none"
-                          }
-                        />
-                      </button>
-                    </div>
-
-                    <div className="p-4">
-                      <h3 className="text-sm font-black leading-5">
-                        {
-                          property.title
-                        }
-                      </h3>
-
-                      <p className="mt-1 flex items-center gap-1 text-[10px] text-[#71808a]">
-                        <MapPin
-                          size={
-                            11
-                          }
-                        />
-                        {property.location ||
-                          "Lagos"}
-                      </p>
-
-                      <p className="mt-4 text-lg font-black text-[#087b62]">
-                        {
-                          getDisplayedPrice(property.price)
-                        }
-                        {getOriginalPrice(property.price) && (
-                          <span className="ml-2 text-xs font-semibold text-[#9aa4aa] line-through decoration-2">
-                            {getOriginalPrice(property.price)}
-                          </span>
-                        )}
-
-                        <span className="text-[9px] font-medium text-[#71808a]">
-                          {" "}
-                          / year
-                        </span>
-                      </p>
-
-                      <div className="mt-4 grid grid-cols-2 gap-2 text-[9px]">
-                        <div className="rounded-md bg-[#e4f5ee] px-2 py-2 text-[#087b62]">
-                          <span className="block text-[#71808a]">
-                            Flood Risk
-                          </span>
-
-                          <b>
-                            {property.flood_risk ||
-                              property.flood}
-                          </b>
-                        </div>
-
-                        <div className="rounded-md bg-[#fff0e8] px-2 py-2 text-[#f05a00]">
-                          <span className="block text-[#71808a]">
-                            Power
-                          </span>
-
-                          <b>
-                            {property.power_hours ||
-                              property.power}
-                          </b>
-                        </div>
-                      </div>
-
-                      <button
-                        onClick={() =>
-                          setSelectedProperty(
-                            property
-                          )
-                        }
-                        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#102f46] py-3 text-xs font-bold text-white transition hover:bg-[#174763]"
-                      >
-                        View Property
-                        <ArrowRight
-                          size={
-                            14
-                          }
-                        />
-                      </button>
-                    </div>
-                  </article>
-                );
-              }
-            )
-          )}
-        </div>
-      </section>
-
       {/* COMMUNITY */}
       <section
         id="community"
         className="bg-[#eef5f1]"
       >
-        <div className="spatdel-page-container py-24">
+        <div className="spatdel-page-container py-10 sm:py-24">
           <div className="max-w-[680px]">
             <span className="rounded-md bg-white px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-[#087b62]">
               Community Pulse
             </span>
 
-            <h2 className="mt-5 text-3xl font-black sm:text-4xl">
+            <h2 className="text-xl font-bold sm:mt-5 sm:text-4xl sm:font-black">
               Know what&apos;s happening around your home.
             </h2>
 
@@ -2154,8 +2184,8 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
               <Zap
                 className="text-[#f05a00]"
                 size={28}
@@ -2171,7 +2201,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <div className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
               <MapPin
                 className="text-[#087b62]"
                 size={28}
@@ -2187,7 +2217,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <div className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
               <ShieldCheck
                 className="text-[#f05a00]"
                 size={28}
@@ -2203,7 +2233,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-white p-6 shadow-sm">
+            <div className="rounded-xl bg-white p-4 shadow-sm sm:p-6">
               <Star
                 className="text-[#087b62]"
                 size={28}
@@ -2247,7 +2277,7 @@ export default function Home() {
         id="security"
         className="bg-[#102f46] text-white"
       >
-        <div className="spatdel-page-container py-24">
+        <div className="spatdel-page-container py-10 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
               <span className="rounded-md bg-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-[#19e58f]">
@@ -2274,8 +2304,8 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <ShieldCheck
                   className="text-[#19e58f]"
                   size={30}
@@ -2291,7 +2321,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <Check
                   className="text-[#19e58f]"
                   size={30}
@@ -2307,7 +2337,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <Zap
                   className="text-[#19e58f]"
                   size={30}
@@ -2323,7 +2353,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/10 bg-white/5 p-6">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 sm:p-6">
                 <Star
                   className="text-[#19e58f]"
                   size={30}
@@ -2344,7 +2374,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="spatdel-page-container py-24">
+      <section className="spatdel-page-container py-10 sm:py-24">
         <div className="overflow-hidden rounded-2xl bg-[#f05a00] px-7 py-14 text-center text-white sm:px-12">
           <h2 className="text-3xl font-black sm:text-5xl">
             Find a home you can actually trust.
@@ -2370,14 +2400,14 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="bg-[#020709] text-white">
-        <div className="spatdel-page-container py-16">
+        <div className="spatdel-page-container pt-10 pb-28 lg:py-16">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2">
               <div className="flex items-center">
                 <img
                   src="/spatdel.png"
                   alt="SPATDEL"
-                  className="h-14 w-auto object-contain"
+                  className="h-9 w-auto object-contain sm:h-14"
                 />
               </div>
 
@@ -2497,14 +2527,29 @@ export default function Home() {
         </div>
       </footer>
 
+      {/* SPATDEL mobile tab bar */}
+      <nav className="fixed inset-x-0 bottom-0 z-[45] grid grid-cols-4 border-t border-[#102f46]/10 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {[
+          { label: "Explore", Icon: MapPin, go: () => scrollToSection("homes") },
+          { label: "Community", Icon: Star, go: goToCommunities },
+          { label: "Messages", Icon: MessageSquare, go: user ? goToMessages : goToLogin },
+          { label: user ? "Account" : "Sign in", Icon: User, go: user ? goToAccount : goToLogin },
+        ].map(({ label, Icon, go }) => (
+          <button key={label} onClick={go} className="flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold active:bg-[#eef5f1]">
+            <Icon size={21} />
+            {label}
+          </button>
+        ))}
+      </nav>
+
       {/* PROPERTY DETAILS MODAL */}
       {selectedProperty && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 px-5 py-8 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 pt-10 sm:items-center sm:px-5 sm:py-8 backdrop-blur-sm"
           onClick={closePropertyModal}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+            className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white shadow-2xl"
             onClick={(event) =>
               event.stopPropagation()
             }
@@ -2608,7 +2653,7 @@ export default function Home() {
                   </p>
 
                   <p className="text-xs text-[#71808a]">
-                    per year
+                    {selectedProperty.listing_purpose === "sale" ? "asking price" : "per year"}
                   </p>
                 </div>
               </div>
@@ -2903,7 +2948,7 @@ export default function Home() {
                         rows={2}
                         maxLength={1000}
                         placeholder="Type your message..."
-                        className="min-h-[48px] flex-1 resize-none rounded-xl border border-[#102f46]/15 bg-[#f8f7f2] px-4 py-3 text-xs outline-none transition focus:border-[#f05a00] focus:ring-2 focus:ring-[#f05a00]/10"
+                        className="min-h-[48px] flex-1 resize-none rounded-xl border border-[#102f46]/15 bg-[#f8f7f2] px-4 py-3 text-base outline-none sm:text-xs transition focus:border-[#f05a00] focus:ring-2 focus:ring-[#f05a00]/10"
                       />
 
                       <button
@@ -3007,7 +3052,7 @@ export default function Home() {
                         }
                         placeholder="e.g. Availability and inspection"
                         maxLength={120}
-                        className="mt-2 w-full rounded-lg border border-[#102f46]/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#f05a00] focus:ring-2 focus:ring-[#f05a00]/10"
+                        className="mt-2 w-full rounded-lg border border-[#102f46]/15 bg-white px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#f05a00] focus:ring-2 focus:ring-[#f05a00]/10"
                       />
                     </div>
 
@@ -3035,7 +3080,7 @@ export default function Home() {
                         placeholder="Ask your question about this property..."
                         rows={5}
                         maxLength={1000}
-                        className="mt-2 w-full resize-none rounded-lg border border-[#102f46]/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#f05a00] focus:ring-2 focus:ring-[#f05a00]/10"
+                        className="mt-2 w-full resize-none rounded-lg border border-[#102f46]/15 bg-white px-4 py-3 text-base outline-none sm:text-sm transition focus:border-[#f05a00] focus:ring-2 focus:ring-[#f05a00]/10"
                       />
 
                       <div className="mt-1 text-right text-[9px] text-[#71808a]">
