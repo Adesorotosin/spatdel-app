@@ -1543,15 +1543,15 @@ export default function Home() {
       >
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <div className="hidden items-center gap-2 rounded-md bg-[#fff0e8] sm:inline-flex px-3 py-2 text-[9px] font-black uppercase tracking-wide text-[#f05a00]">
+            <div className="mb-5 inline-flex items-center gap-2 border-l-2 border-[#f05a00] py-1 pl-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#087b62]">
               <ShieldCheck size={13} />
               Verified Lagos listings
             </div>
 
-            <h1 className="max-w-[720px] text-[3rem] font-bold leading-[1.04] tracking-[-0.04em] sm:mt-6 sm:text-6xl sm:font-black sm:leading-[1.02] sm:tracking-tight lg:text-[clamp(4.5rem,7vw,7rem)]">
+            <h1 className="spatdel-hero-title max-w-[720px] text-[3.25rem] leading-[1.02] sm:mt-6 sm:text-6xl lg:text-[clamp(4.5rem,6.2vw,6.5rem)]">
               Rent with
               <span className="block text-[#087b62]">
-                Certainty
+                certainty
               </span>
               in Lagos.
             </h1>
