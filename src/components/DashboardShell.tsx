@@ -87,15 +87,15 @@ export default function DashboardShell({ role, userName, children }: DashboardSh
       )}
 
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-[268px] flex-col border-r border-[#e0e9e3] bg-white transition-all duration-200 lg:translate-x-0 ${collapsed ? "lg:w-[84px]" : ""} ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
-        <div className={`relative flex h-[184px] shrink-0 flex-col items-center justify-center gap-2 border-b border-[#edf1ee] px-3 py-5 ${collapsed ? "lg:h-[112px]" : ""}`}>
-          <Link href="/" aria-label="SPATDEL home" className="flex min-w-0 flex-col items-center justify-center gap-2 text-center">
+        <div className={`relative flex h-[156px] shrink-0 flex-col items-center justify-center gap-1 border-b border-[#edf1ee] px-3 py-3 ${collapsed ? "lg:h-[104px]" : ""}`}>
+          <Link href="/" aria-label="SPATDEL home" className="flex min-w-0 flex-col items-center justify-center gap-1 text-center">
             <Image
               src="/spatdel.png"
               alt="SPATDEL"
-              width={128}
-              height={128}
+              width={112}
+              height={112}
               priority
-              className={`h-28 w-28 shrink-0 object-contain ${collapsed ? "lg:h-14 lg:w-14" : ""}`}
+              className={`h-24 w-24 shrink-0 object-contain ${collapsed ? "lg:h-14 lg:w-14" : ""}`}
             />
             <span className={`text-sm font-semibold tracking-tight text-[#365247] ${collapsed ? "lg:hidden" : ""}`}>
               Your community, connected
