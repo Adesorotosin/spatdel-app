@@ -32,18 +32,22 @@ export default function CommunityActivitiesPage() {
 
   const load = useCallback(async () => {
     const [er, pr] = await Promise.all([
-      supabase.from("spatdel_community_events").select("id,creator_id,title,description,location,starts_at").order("starts_at").limit(100),
+      supabase.from("spatdel_community_events").select("id,creator_id,title,description,location,starts_at").gte("starts_at", new Date().toISOString()).order("starts_at").limit(100),
       supabase.from("spatdel_community_polls").select("id,creator_id,question,options,closes_at").order("created_at", { ascending: false }).limit(100),
     ]);
     if (er.error || pr.error) {
-      setError("Activities tables are not ready. Apply migration 20261027000000_community_events_and_polls.sql in Supabase SQL Editor.");
+      setError(`Could not load community activities: ${er.error?.message || pr.error?.message || "Unknown database error"}`);
       setLoading(false); return;
     }
     const es = (er.data || []) as EventRow[], ps = (pr.data || []) as PollRow[];
-    setEvents(es); setPolls(ps);
+    setEvents(es); setPolls(ps); setVotes([]);
     if (ps.length) {
       const vr = await supabase.from("spatdel_community_poll_votes").select("poll_id,voter_id,option_index").in("poll_id", ps.map(p => p.id));
-      if (!vr.error) setVotes((vr.data || []) as VoteRow[]);
+      if (vr.error) {
+        setError(`Could not load poll results: ${vr.error.message}`);
+      } else {
+        setVotes((vr.data || []) as VoteRow[]);
+      }
     }
     setLoading(false);
   }, [supabase]);
@@ -62,21 +66,23 @@ export default function CommunityActivitiesPage() {
 
   async function createEvent(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setNotice("");
-    if (new Date(eventDate).getTime() <= Date.now()) { setError("Choose a future date and time."); return; }
+    if (eventTitle.trim().length < 3) { setError("Event title must contain at least 3 characters."); return; }
+    if (!Number.isFinite(new Date(eventDate).getTime()) || new Date(eventDate).getTime() <= Date.now()) { setError("Choose a valid future date and time."); return; }
     setBusy(true);
     const { error: err } = await supabase.from("spatdel_community_events").insert({ creator_id: userId, title: eventTitle.trim(), description: eventDescription.trim(), location: eventLocation.trim(), starts_at: new Date(eventDate).toISOString() });
     setBusy(false);
-    if (err) { setError("Event could not be saved. Check the migration is applied."); return; }
+    if (err) { setError(`Event could not be saved: ${err.message}`); return; }
     setEventTitle(""); setEventDescription(""); setEventLocation(""); setEventDate(""); setShowEventForm(false); setNotice("Event published."); await load();
   }
   async function createPoll(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setNotice("");
     const options = pollOptions.map(v => v.trim()).filter(Boolean);
-    if (options.length < 2 || new Set(options.map(v => v.toLowerCase())).size !== options.length) { setError("Add at least two different options."); return; }
+    if (pollQuestion.trim().length < 5) { setError("Your poll question must contain at least 5 characters."); return; }
+    if (options.length < 2 || options.length > 6 || new Set(options.map(v => v.toLowerCase())).size !== options.length) { setError("Add between 2 and 6 different options."); return; }
     setBusy(true);
     const { error: err } = await supabase.from("spatdel_community_polls").insert({ creator_id: userId, question: pollQuestion.trim(), options });
     setBusy(false);
-    if (err) { setError("Poll could not be saved. Check the migration is applied."); return; }
+    if (err) { setError(`Poll could not be saved: ${err.message}`); return; }
     setPollQuestion(""); setPollOptions(["", ""]); setShowPollForm(false); setNotice("Poll published."); await load();
   }
   async function vote(poll: PollRow, option_index: number) {
