@@ -86,7 +86,13 @@ export default function TransactionsPage() {
     setLoading(false);
   }, [router, supabase]);
 
-  useEffect(() => { setCreatedNotice(new URLSearchParams(window.location.search).get("created") === "1"); }, []);\n  useEffect(() => { void loadTransactions(); }, [loadTransactions]);
+  useEffect(() => {
+    setCreatedNotice(new URLSearchParams(window.location.search).get("created") === "1");
+  }, []);
+
+  useEffect(() => {
+    void loadTransactions();
+  }, [loadTransactions]);
 
   const propertyById = useMemo(() => new Map(properties.map((item) => [item.id, item])), [properties]);
   const buyerCount = transactions.filter((item) => item.buyer_id === userId).length;
