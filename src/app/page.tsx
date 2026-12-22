@@ -522,7 +522,7 @@ export default function Home() {
     setTransactionSubmitting(true);
 
     try {
-      const amountMatch = property.price.replace(/,/g, "").match(/(?:₦|NGN\\s*)?\\s*(\\d+(?:\\.\\d+)?)\\s*([kmb])?/i);
+      const amountMatch = property.price.replace(/,/g, "").match(/(?:₦|NGN\s*)?\s*(\d+(?:\.\d+)?)\s*([kmb])?/i);
       if (!amountMatch) {
         throw new Error("We couldn't read the listed price. Please contact the property owner before proceeding.");
       }
