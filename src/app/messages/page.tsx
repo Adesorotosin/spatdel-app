@@ -639,7 +639,7 @@ function MessagesContent() {
             <button onClick={async () => { if (!("Notification" in window)) { setNotice("This browser does not support desktop notifications."); return; } const permission = await Notification.requestPermission(); setNotice(permission === "granted" ? "Notifications enabled for new messages while SPATDEL is open." : "Notifications are not enabled. You can still see unread messages in your inbox."); }} className="relative inline-flex items-center gap-2 rounded-full border border-[#d5dde2] px-3 py-2 text-sm font-semibold hover:bg-[#f5f7f8]" title="Enable message notifications">
               <MessageCircle size={16} /> Messages {unreadCount > 0 && <span className="rounded-full bg-[#f05a00] px-2 py-0.5 text-xs font-bold text-white">{unreadCount}</span>}
             </button>
-            <button onClick={() => router.push("/")} className="inline-flex items-center gap-2 rounded-full border border-[#d5dde2] px-4 py-2 text-sm font-semibold hover:bg-[#f5f7f8]"><ArrowLeft size={16} /> Home</button>
+            <button onClick={() => router.push(myProfile?.role === "chairman" ? "/chairman" : myProfile?.role === "admin" ? "/admin" : myProfile?.role === "agent" || myProfile?.role === "landlord" ? "/agent" : "/account")} className="inline-flex items-center gap-2 rounded-full border border-[#d5dde2] px-4 py-2 text-sm font-semibold hover:bg-[#f5f7f8]"><ArrowLeft size={16} /> Dashboard</button>
           </div>
         </div>
       </header>
