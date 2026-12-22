@@ -89,7 +89,7 @@ export default function DashboardShell({ role, userName, children }: DashboardSh
       <aside className={`fixed inset-y-0 left-0 z-50 flex w-[268px] flex-col border-r border-[#e0e9e3] bg-white transition-all duration-200 lg:translate-x-0 ${collapsed ? "lg:w-[84px]" : ""} ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div className="flex h-[76px] items-center justify-between border-b border-[#edf1ee] px-5">
           <Link href="/" className="flex min-w-0 items-center gap-3">
-            <Image src="/spatdel.png" alt="SPATDEL" width={40} height={40} priority className="h-10 w-10 shrink-0 object-contain" />
+            <Image src="/spatdel.png" alt="SPATDEL" width={56} height={56} priority className="h-[52px] w-[52px] shrink-0 object-contain" />
             <span className={`min-w-0 ${collapsed ? "lg:hidden" : ""}`}>
               <span className="block text-sm font-semibold tracking-tight text-[#365247]">Your community, connected</span>
             </span>
