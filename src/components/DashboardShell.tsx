@@ -119,7 +119,7 @@ export default function DashboardShell({ role, userName, children }: DashboardSh
                 href={href}
                 title={collapsed ? label : undefined}
                 aria-current={active ? "page" : undefined}
-                className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${active ? "bg-[#eaf4ee] text-[#087b62]" : "text-[#607168] hover:bg-[#f5f8f6] hover:text-[#17352c]"} `}
+                className={`group flex items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087b62] focus-visible:ring-offset-2 ${active ? "border-[#d5e9dc] bg-[#eaf4ee] text-[#087b62] hover:border-[#c6e1d0] hover:bg-[#e0f0e6] hover:text-[#066b55]" : "text-[#607168] hover:border-[#e7eee9] hover:bg-[#f5f8f6] hover:text-[#17352c]"}`}
               >
                 <Icon size={19} className="shrink-0"/>
                 <span className={collapsed ? "lg:hidden" : ""}>{label}</span>
