@@ -28,9 +28,9 @@ declare global {
 const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
 const LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
-// Keep exploration within the Lagos metropolitan area while centring the
-// launch community, Ikotun–Ijegun.
-const LAUNCH_COMMUNITY_CENTER: [number, number] = [6.555, 3.263];
+// Keep exploration within the Lagos metropolitan area while showing both
+// Ikotun and Ijegun together in the initial launch-community view.
+const LAUNCH_COMMUNITY_CENTER: [number, number] = [6.545, 3.27];
 const LAGOS_BOUNDS: [[number, number], [number, number]] = [
   [6.35, 3.05],
   [6.75, 3.55],
@@ -81,7 +81,7 @@ export default function SpatdelHeroMap() {
         const L = window.L;
         map = L.map(mapElement.current, {
           center: LAUNCH_COMMUNITY_CENTER,
-          zoom: 13,
+          zoom: 12,
           minZoom: 11,
           maxZoom: 19,
           maxBounds: LAGOS_BOUNDS,
