@@ -1166,7 +1166,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f8f7f2] text-[#102f46]">
+    <main className="min-h-screen bg-[#f8f7f2] pb-24 text-[#102f46] lg:pb-0">
       {/* NAVBAR */}
       <header className="sticky top-0 z-50 border-b border-[#102f46]/10 bg-[#f8f7f2]/95 backdrop-blur">
         <div className="spatdel-page-container flex items-center justify-between py-2 sm:py-3">
@@ -2527,17 +2527,30 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* SPATDEL mobile tab bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-[45] grid grid-cols-4 border-t border-[#102f46]/10 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+      {/* SPATDEL mobile navigation */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-[45] grid w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2 grid-cols-4 gap-1 rounded-2xl border border-[#102f46]/10 bg-white/95 p-2 shadow-[0_8px_32px_rgba(16,47,70,0.14)] backdrop-blur-xl lg:hidden"
+      >
         {[
-          { label: "Explore", Icon: MapPin, go: () => scrollToSection("homes") },
-          { label: "Community", Icon: Star, go: goToCommunities },
-          { label: "Messages", Icon: MessageSquare, go: user ? goToMessages : goToLogin },
-          { label: user ? "Account" : "Sign in", Icon: User, go: user ? goToAccount : goToLogin },
-        ].map(({ label, Icon, go }) => (
-          <button key={label} onClick={go} className="flex min-h-[56px] flex-col items-center justify-center gap-1 text-[11px] font-semibold active:bg-[#eef5f1]">
-            <Icon size={21} />
-            {label}
+          { label: "Explore", Icon: MapPin, go: () => scrollToSection("homes"), active: true },
+          { label: "Community", Icon: Star, go: goToCommunities, active: false },
+          { label: "Messages", Icon: MessageSquare, go: user ? goToMessages : goToLogin, active: false },
+          { label: user ? "Account" : "Sign in", Icon: User, go: user ? goToAccount : goToLogin, active: false },
+        ].map(({ label, Icon, go, active }) => (
+          <button
+            key={label}
+            type="button"
+            onClick={go}
+            aria-current={active ? "page" : undefined}
+            className={`flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[10px] transition-colors duration-200 sm:text-[11px] ${
+              active
+                ? "bg-[#eaf4ee] font-bold text-[#087b62]"
+                : "font-semibold text-[#7a8990] hover:bg-[#f5f8f6] hover:text-[#102f46] active:bg-[#eef5f1]"
+            }`}
+          >
+            <Icon size={20} strokeWidth={active ? 2.5 : 2} />
+            <span>{label}</span>
           </button>
         ))}
       </nav>
