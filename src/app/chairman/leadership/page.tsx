@@ -20,6 +20,7 @@ export default function ChairmanLeadershipPage() {
   const router = useRouter();
   const [supabase] = useState(() => createClient());
   const [communities, setCommunities] = useState<Community[]>([]);
+  const [profileName, setProfileName] = useState<string | null>(null);
   const [communityId, setCommunityId] = useState("");
   const [team, setTeam] = useState<TeamMember[]>([]);
   const [candidates, setCandidates] = useState<Candidate[]>([]);
@@ -57,9 +58,10 @@ export default function ChairmanLeadershipPage() {
       const { data: auth } = await supabase.auth.getUser();
       if (!active) return;
       if (!auth.user) { router.replace("/login"); return; }
-      const { data: profile } = await supabase.from("profiles").select("role").eq("id", auth.user.id).single();
+      const { data: profile } = await supabase.from("profiles").select("full_name, role").eq("id", auth.user.id).single();
       if (!active) return;
       if (profile?.role !== "chairman") { router.replace(profile?.role === "admin" ? "/admin" : "/"); return; }
+      setProfileName(profile.full_name?.trim() || null);
       const { data: assignments, error: assignmentError } = await supabase.from("community_chairmen").select("community_id").eq("chairman_id", auth.user.id);
       if (!active) return;
       if (assignmentError || !assignments?.length) { setError("No community leadership assignment is available for this account."); setLoading(false); return; }
@@ -110,7 +112,7 @@ export default function ChairmanLeadershipPage() {
   }
 
   return (
-    <DashboardShell role="chairman">
+    <DashboardShell role="chairman" userName={profileName}>
       <div className="mx-auto max-w-7xl px-5 py-8">
         <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
           <div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-emerald-700">Community administration</p><h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Leadership team</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Invite active residents into community leadership positions. Each person must accept before their appointment becomes active.</p></div>
